@@ -1,0 +1,103 @@
+snippet ctn
+  cout << "${1}" << "\n";
+
+snippet sort
+  sort(${1}.begain(), ${1}.end());
+
+snippet dirgraph
+  template <typename T>
+    class graph{
+      public:
+        struct edge{
+          int from;
+          int to;
+          T cost;
+        };
+        vector<vector<int>> g;
+        vector<edge> edges;
+        int n;
+        graph(int _n) : n(_n){
+          edges.resize(n);
+          g.resize(n);
+        }
+        virtual int add(int from, int to, T cost) = 0;
+    };
+
+  template<typename T>
+  class dirgraph : public graph<T> {
+    public:
+      using graph<T>::edges;
+      using graph<T>::n;
+      using graph<T>::g;
+
+      dirgraph(int _n) : graph<T>(_n) {};
+      int add(int from, int to, T cost = 0){
+        assert(0 <= from and from < n and 0 <= to and to < n);
+        int id = edges.size();
+        g[from].push_back(id);
+        edges.push_back({from, to, cost});
+        return id;
+      }
+  };
+
+
+snippet undirgraph
+  template <typename T>
+  class graph{
+    public:
+      struct edge{
+        int from;
+        int to;
+        T cost;
+      };
+      vector<vector<int>> g;
+      vector<edge> edges;
+      int n;
+      graph(int _n) : n(_n){
+        edges.resize(n);
+        g.resize(n);
+      }
+      virtual int add(int from, int to, T cost) = 0;
+  };
+
+  template<typename T>
+  class undirgraph : public graph<T> {
+    public:
+      using graph<T>::edges;
+      using graph<T>::n;
+      using graph<T>::g;
+
+      undirgraph(int _n) : graph<T>(_n) {};
+      int add(int from, int to, T cost = 0){
+        assert(0 <= from and from < n and 0 <= to and to < n);
+        int id = edges.size();
+        g[from].push_back(id);
+        g[to].push_back(id);
+        edges.push_back({from, to, cost});
+        return id;
+      }
+  };
+
+snippet dsu
+  class dsu {
+  public:
+    vector<int> p;
+    int n;
+    dsu(int _n) : n(_n) {
+      p.resize(n);
+      iota(p.begin(), p.end(), 0);
+    }
+    bool unite(int u, int v) {
+      u = get(u);
+      v = get(v);
+      if (u != v) {
+        p[u] = v;
+        return true;
+      }
+      return false;
+    }
+    int get(int u) { 
+      return (p[u] == u ? u : (p[u] = get(p[u]))); 
+    }
+  };
+
